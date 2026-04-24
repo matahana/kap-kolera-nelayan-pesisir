@@ -1,5 +1,5 @@
 # ============================================================
-# SCRIPT R v2: ANALISIS DESKRIPTIF KAP KOLERA NELAYAN PESISIR
+# SCRIPT R v2.1: ANALISIS DESKRIPTIF KAP KOLERA NELAYAN PESISIR
 # ============================================================
 # Judul  : Evaluasi Pengetahuan dan Sikap Nelayan tentang
 #          Kolera di Daerah Pesisir: Studi Deskriptif
@@ -16,6 +16,12 @@
 #   - Reverse scoring item sikap S3 & S6 (unfavorable items)
 #   - Gambar baru: distribusi sikap, pendidikan, BAB di laut
 #   - Opsi load data dari GitHub (URL) atau lokal
+# PERUBAHAN v2.1 (sesuai Artikel 02a):
+#   - Tabel 2 (distribusi pengetahuan) → Gambar 1 dalam artikel
+#   - Tabel 4 (distribusi sikap) → Gambar 2 dalam artikel
+#   - Tabel 3 per-item pengetahuan dipertahankan sebagai Tabel 2
+#   - g1 & g3 disimpan ganda: nama lama + nama artikel 02a
+#     (Gambar_Tabel2_Pengetahuan.png & Gambar_Tabel4_Sikap.png)
 # ============================================================
 
 # ---- PACKAGE INSTALLATION (jalankan sekali) ----------------
@@ -414,7 +420,10 @@ g1 <- ggplot(pen_plot_data,
 
 ggsave(file.path(OUTPUT_DIR, "Gambar1_Distribusi_Pengetahuan.png"),
        g1, width = 7, height = 5, dpi = 300)
-cat("\nGambar 1 disimpan.\n")
+# Alias untuk artikel 02a (Gambar 1 dalam naskah = bekas Tabel 2)
+ggsave(file.path(OUTPUT_DIR, "Gambar_Tabel2_Pengetahuan.png"),
+       g1, width = 7, height = 5, dpi = 300)
+cat("\nGambar 1 disimpan (+ alias Gambar_Tabel2_Pengetahuan.png).\n")
 
 # ============================================================
 # GAMBAR 2: PERSENTASE BENAR PER ITEM (dikelompok sub-domain)
@@ -491,7 +500,10 @@ g3 <- ggplot(sikap_plot_data,
 
 ggsave(file.path(OUTPUT_DIR, "Gambar3_Distribusi_Sikap.png"),
        g3, width = 7, height = 5, dpi = 300)
-cat("Gambar 3 disimpan.\n")
+# Alias untuk artikel 02a (Gambar 2 dalam naskah = bekas Tabel 4)
+ggsave(file.path(OUTPUT_DIR, "Gambar_Tabel4_Sikap.png"),
+       g3, width = 7, height = 5, dpi = 300)
+cat("Gambar 3 disimpan (+ alias Gambar_Tabel4_Sikap.png).\n")
 
 # ============================================================
 # GAMBAR 4: VARIABEL RISIKO SANITASI (BAB di Laut)
@@ -585,7 +597,7 @@ cat("\nSemua tabel CSV disimpan di folder:", OUTPUT_DIR, "\n")
 # ============================================================
 # RINGKASAN AKHIR UNTUK ARTIKEL
 # ============================================================
-cat("\n========== RINGKASAN UNTUK ARTIKEL 02 ==========\n")
+cat("\n========== RINGKASAN UNTUK ARTIKEL 02a ==========\n")
 cat(sprintf("Total responden: N = %d\n", n_total))
 cat(sprintf("Gender: L=%d (%.1f%%), P=%d (%.1f%%)\n",
             sum(data$JK_label=="Laki-laki", na.rm=TRUE),
@@ -623,5 +635,5 @@ cat(sprintf("  Mean skor: %.2f \u00B1 %.2f\n",
             mean(data$Skor_Sikap), sd(data$Skor_Sikap)))
 cat("=================================================\n")
 
-cat("\n[SELESAI] Script v2 berhasil dijalankan.\n")
+cat("\n[SELESAI] Script v2.1 berhasil dijalankan.\n")
 cat("Repo: https://github.com/matahana/kap-kolera-nelayan-pesisir\n")

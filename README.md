@@ -17,9 +17,11 @@ kap-kolera-nelayan-pesisir/
 ├── R/
 │   └── analisis_KAP_kolera_nelayan_v2.R  ← Script analisis utama
 ├── output/                             ← Gambar & tabel CSV (generated)
-│   ├── Gambar1_Distribusi_Pengetahuan.png
+│   ├── Gambar1_Distribusi_Pengetahuan.png   ← Gambar 1 artikel
+│   ├── Gambar_Tabel2_Pengetahuan.png        ← alias (embed di 02a)
 │   ├── Gambar2_Item_Pengetahuan.png
-│   ├── Gambar3_Distribusi_Sikap.png
+│   ├── Gambar3_Distribusi_Sikap.png         ← Gambar 2 artikel
+│   ├── Gambar_Tabel4_Sikap.png              ← alias (embed di 02a)
 │   ├── Gambar4_BAB_di_Laut.png
 │   ├── Gambar5_Pendidikan.png
 │   └── tabel_*.csv
